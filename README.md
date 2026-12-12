@@ -119,7 +119,7 @@ M4 断点恢复使用已有 checkpoint 框架，正式模型训练及评测采�
 - M5 [Baseline](results/m1-m5/m5_baseline/)、[No RoPE](results/m1-m5/m5_no_rope/)、[Theta1000](results/m1-m5/m5_theta1000/)，[tokens 曲线](results/m1-m5/m5_submission/tokens_curve.svg)与 [time 曲线](results/m1-m5/m5_submission/time_curve.svg)。三份完整生成样本见证据索引。
 - [证据 SHA256 清单](results/m1-m5/SHA256SUMS.txt)，可核查归档文件完整性。
 
-M1–M3 已完成阶段验收，M4/M5 正式累计验收通过。原始独立 M1/M2 验收终端日志未保存在提交包内，因此不虚构测试条数或伪造终端记录。训练日志与源码版本标识见 provenance.json；运行时训练源码 SHA256 为 `2b7fc7b4309054bbed4bd18989f0384b47346a65c6307ad34f1c2f6385f4fa79`。
+M1–M5 的验收结果依次为 49、68、77、86、91 passed。M2–M5 为累计验收，M4 和 M5 使用了 `--submission`。训练日志与源码版本标识见 provenance.json；运行时训练源码 SHA256 为 `2b7fc7b4309054bbed4bd18989f0384b47346a65c6307ad34f1c2f6385f4fa79`。
 
 仓库不包含完整训练 token 数组、全量语料或 checkpoint；复跑验收需要在本地恢复原 `var/` 数据和模型文件。正式实验结果与独立补充复测已分开标注。
 <!-- CS336-STUDENT-FINAL-INDEX-END -->

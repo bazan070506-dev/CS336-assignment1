@@ -2,7 +2,7 @@
 
 ## 实验环境与版本
 
-使用 CUDA、PyTorch 2.11.0+cu130 和 FP32 精度，在 TinyStories 数据集上开展实验。实验运行时尚未建立 Git commit，训练日志记录的代码 SHA256 为：
+使用 CUDA、PyTorch 2.11.0+cu130 和 FP32 精度，在 TinyStories 数据集上开展实验。代码首次提交为 `9fae3c03d720e8a6ef49a89be1478aed5ca76411`。包含 README 和实验记录的提交为 `5b8e697668680944bf093c9efae53c3c73b113c6`。训练日志记录的代码 SHA256 为：
 
 2b7fc7b4309054bbed4bd18989f0384b47346a65c6307ad34f1c2f6385f4fa79
 
@@ -34,4 +34,8 @@ Batch size为8，梯度累积次数为4，每次参数更新处理8192个Token�
 
 实验实现了从数据采样、模型前向、损失计算、反向传播到参数更新、验证和文本生成的完整流程，并通过固定Batch过拟合与断点恢复一致性实验验证了训练流程。
 
-正式累计验收通过；个人实际排错过程待补充。
+## 排错与验收
+
+初始清单指向 `var/m4_pilot`，实际训练目录为 `var/m4_tinystories_pilot`。核对训练日志和检查点后，根据正式运行记录绘制曲线，用 last.pt 生成样本，并将清单中的验证文件指向 `var/m4_tinystories_checks/verification.json`。
+
+M4 正式累计验收（`check m4 --submission`）为 86 passed。

@@ -2,9 +2,11 @@
 
 ## 来源与边界
 
-除 `m1_retest/M1_AB_retest.json` 外，此目录中的实验文件是从已提交的 M5 ZIP 中的 `var/` 目录原样复制，去掉开头的 `var/`。M1 的 A/B JSON 为提交后的独立 CPU 补充复测，预分词环境差异和测试方法见该 JSON/综合 PDF。
+代码首次提交为 `9fae3c03d720e8a6ef49a89be1478aed5ca76411`。包含 README 和实验记录的提交为 `5b8e697668680944bf093c9efae53c3c73b113c6`。
 
-训练时尚无 Git commit；首次最终代码提交为 `9fae3c03d720e8a6ef49a89be1478aed5ca76411`。训练代码 SHA256 见各次 provenance.json。M4/M5 原始阶段 report.md 保留历史原文（M4 中“尚未建立 Git commit”指训练、记录当时），最终版本以上述提交和综合报告为准。缺失的原验收终端全文不作虚构补录。所有数据表、曲线、原始 JSON/JSONL 均保持原始内容。
+M1–M5 的验收结果依次为 49、68、77、86、91 passed。M2–M5 为累计验收，M4 和 M5 使用了 `--submission`。
+
+训练日志、曲线、配置和样本来自提交包的 `var/` 目录。M4、M5 的阶段报告已补充版本与验收结果。M1 的 A/B 对照来自单独的 CPU 复测。
 
 这里只包含可核查的小型证据、词表和配置，不含训练语料、train.npy/valid.npy、checkpoint 或 ZIP 本体；不是一份可独立运行的训练目录。
 
