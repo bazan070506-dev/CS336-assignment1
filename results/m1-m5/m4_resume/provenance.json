@@ -1,0 +1,9 @@
+{
+  "data_identity": "9c3955c62fe3e0b95e0da87154dbab9922b2b6479fb085e17d1f193ca50d3447",
+  "tokenizer_sha256": "41348b546c2207bfc3df7549a78035ff6f7662c87c4dda4ac2f150318de79a1b",
+  "code_sha256": "2b7fc7b4309054bbed4bd18989f0384b47346a65c6307ad34f1c2f6385f4fa79",
+  "torch_version": "2.11.0+cu130",
+  "device": "cpu",
+  "parameters": 143680,
+  "time_budget_seconds": null
+}

@@ -1,0 +1,15 @@
+{
+  "milestone": 4,
+  "report": "report.md",
+  "curve": "curve.svg",
+  "runs": [
+    {
+      "role": "pilot",
+      "path": "../m4_tinystories_pilot"
+    }
+  ],
+  "verification": "../m4_tinystories_checks/verification.json",
+  "samples": [
+    "../m4_tinystories_sample.json"
+  ]
+}

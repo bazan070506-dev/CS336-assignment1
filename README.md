@@ -84,3 +84,42 @@ M4/M5 的上述命令只验证代码；正式提交还需加 `--submission` 检�
 | RoPE theta=1000 | 40960000 | 1.852142 | 6.3735 |
 
 实验结果表明，在当前训练条件下，RoPE能够提升模型预测性能，而旋转基数1000和10000的表现接近。
+
+<!-- CS336-STUDENT-FINAL-INDEX-BEGIN -->
+## 本人完成的代码任务与实验文件
+
+最终实训代码版本（训练完成后首次 Git 提交）：[`9fae3c03d720e8a6ef49a89be1478aed5ca76411`](https://github.com/bazan070506-dev/CS336-assignment1/commit/9fae3c03d720e8a6ef49a89be1478aed5ca76411)。后续文档与实验记录归档不改变训练实现。
+
+| 阶段 | 类型 | 文件 | 完成内容 |
+|---|---|---|---|
+| M1 | 修改 | [naive.py](tokenizer_lab_code/naive.py) | A1–A4：加权 pair 统计、选取、非重叠合并、词表登记 |
+| M1（选做 B） | 修改 | [incremental.py](tokenizer_lab_code/incremental.py) | B1–B3：反向索引、局部计数更新、索引更新 |
+| M1 | 修改 | [tokenizer.py](tokenizer_lab_code/tokenizer.py) | C1–C2：merge rank 编码与 UTF-8 字节拼接解码 |
+| M2 | 修改 | [layers.py](transformer_lab_code/layers.py) | Linear、Embedding、RMSNorm、SwiGLU、softmax |
+| M2 | 修改 | [attention.py](transformer_lab_code/attention.py) | 缩放点积注意力、因果 mask、多头注意力与 RoPE |
+| M2 | 修改 | [model.py](transformer_lab_code/model.py) | Transformer Block、语言模型、logits 输出 |
+| M3 | 修改 | [losses.py](training_lab_code/losses.py) | 数值稳定交叉熵 |
+| M3 | 修改 | [optimizer.py](training_lab_code/optimizer.py) | AdamW、warmup/cosine 学习率、全局梯度裁剪 |
+| M4 | 修改 | [data.py](training_lab_code/data.py) | 随机连续窗口及错一位的输入/目标 |
+| M4 | 修改 | [student.py](training_lab_code/student.py) | 前向损失、梯度累积、训练更新和加权验证 |
+| M4 | 修改 | [sampling.py](generation_lab_code/sampling.py) | 最后位置 logits、temperature/top-p、EOS 与自回归生成 |
+| M5 | 修改 | [m5_no_rope.json](configs/m5_no_rope.json) | 关闭 RoPE 的正式对照配置 |
+| M5 | 新增 | [m5_demo_trial.json](configs/m5_demo_trial.json) | 小规模试跑配置 |
+| M5 | 新增 | [m5_theta1000.json](configs/m5_theta1000.json) | theta=1000 正式对照配置 |
+
+M4 断点恢复使用已有 checkpoint 框架，正式模型训练及评测采用课程提供的入口与配置设施。M5 复用模型的配置开关，保持数据、模型参数量和训练预算一致。
+
+## 实验结果与可复核证据
+
+小体积实验原始产物归档至 [results/m1-m5/](results/m1-m5/README.md)。原 `var/` 目录继续被忽略；原路径 `var/<文件>` 对应仓库路径 `results/m1-m5/<文件>`，便于核查 PDF 的数据来源。
+
+- [M1 tokenizer 与数据标识](results/m1-m5/course_data_tinystories/)；[M1 A/B 补充复测](results/m1-m5/m1_retest/M1_AB_retest.json)（独立环境，非原始本机历史记录）。
+- [M3 优化实验](results/m1-m5/m3/toy_results.json)及 [学习率曲线](results/m1-m5/m3/schedule.svg)。
+- [M4 正式训练日志](results/m1-m5/m4_tinystories_pilot/)、[正确性验证](results/m1-m5/m4_tinystories_checks/verification.json)、[正式曲线](results/m1-m5/m4_submission/curve.svg)、[生成样本](results/m1-m5/m4_tinystories_sample.json)。
+- M5 [Baseline](results/m1-m5/m5_baseline/)、[No RoPE](results/m1-m5/m5_no_rope/)、[Theta1000](results/m1-m5/m5_theta1000/)，[tokens 曲线](results/m1-m5/m5_submission/tokens_curve.svg)与 [time 曲线](results/m1-m5/m5_submission/time_curve.svg)。三份完整生成样本见证据索引。
+- [证据 SHA256 清单](results/m1-m5/SHA256SUMS.txt)，可核查归档文件完整性。
+
+M1–M3 已完成阶段验收，M4/M5 正式累计验收通过。原始独立 M1/M2 验收终端日志未保存在提交包内，因此不虚构测试条数或伪造终端记录。训练日志与源码版本标识见 provenance.json；运行时训练源码 SHA256 为 `2b7fc7b4309054bbed4bd18989f0384b47346a65c6307ad34f1c2f6385f4fa79`。
+
+仓库不包含完整训练 token 数组、全量语料或 checkpoint；复跑验收需要在本地恢复原 `var/` 数据和模型文件。正式实验结果与独立补充复测已分开标注。
+<!-- CS336-STUDENT-FINAL-INDEX-END -->

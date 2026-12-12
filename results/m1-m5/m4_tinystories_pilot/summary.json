@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "step": 500,
+  "tokens": 4096000,
+  "wall_seconds": 155.3146979489975,
+  "val_loss": 2.784424841403961,
+  "val_step": 500,
+  "val_tokens": 131072,
+  "perplexity": 16.190503091252836,
+  "tokens_per_second": 26372.262600317787,
+  "peak_cuda_bytes": 742438400
+}

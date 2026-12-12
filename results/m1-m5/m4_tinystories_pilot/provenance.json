@@ -1,0 +1,9 @@
+{
+  "data_identity": "1a1e8e58fd2b66fc92293de7513598b1adb4da33d4d1573e1153992e2f5ec0f2",
+  "tokenizer_sha256": "37b8b04e57367bad48ff2e80816388047c99976ab1f20a63d2cf260dd2dc7e64",
+  "code_sha256": "2b7fc7b4309054bbed4bd18989f0384b47346a65c6307ad34f1c2f6385f4fa79",
+  "torch_version": "2.11.0+cu130",
+  "device": "cuda",
+  "parameters": 8333568,
+  "time_budget_seconds": null
+}

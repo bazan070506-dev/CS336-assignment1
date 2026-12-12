@@ -1,0 +1,75 @@
+{
+  "pretokenize_seconds": [
+    0.010514207,
+    0.0028724660000000028,
+    0.0023610199999999962
+  ],
+  "source_bytes": 3794,
+  "source_sha256": "defaedb58bf28079f3e29c6142cb7f3568d331a577e0911c5d7925c465c50c43",
+  "engine": "v24.24.0",
+  "unique_pretokens": 274,
+  "pretoken_occurrences": 884,
+  "target_vocab": 500,
+  "actual_vocab": 500,
+  "merges": 243,
+  "debug_check_equal": true,
+  "trials": [
+    {
+      "repeat": 1,
+      "order": [
+        "naive",
+        "incremental"
+      ],
+      "seconds": {
+        "naive": 0.15518558799976745,
+        "incremental": 0.016222326999923098
+      },
+      "speedup": 9.56617308974866
+    },
+    {
+      "repeat": 2,
+      "order": [
+        "incremental",
+        "naive"
+      ],
+      "seconds": {
+        "incremental": 0.015627820000190695,
+        "naive": 0.1502488659998562
+      },
+      "speedup": 9.614192254455377
+    },
+    {
+      "repeat": 3,
+      "order": [
+        "naive",
+        "incremental"
+      ],
+      "seconds": {
+        "naive": 0.1744475410000632,
+        "incremental": 0.014678170000024693
+      },
+      "speedup": 11.884829035211457
+    }
+  ],
+  "median_A": 0.15518558799976745,
+  "median_B": 0.015627820000190695,
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "visible_logical_cpus": 9,
+  "affinity": 9,
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "mem_total_kib": 10206444,
+  "source_module_sha256": {
+    "naive.py": "ad3a207cd7fe2507dd981b4226265a041e1630d85e6e36833e26e317e281f77f",
+    "incremental.py": "c731d7c10e6326cca873b2261b40730e77dcde83accc048823b1b95403a74dd0",
+    "common.py": "ba08e892f0cf9b6f09f2da939c6a1064234ed66bf010cfe6d1598af2e4b56283",
+    "agenda.py": "51f222c9fbfe913f29d1866e8101fcb2cde91d4d9c87fd34c6a2ef5a22468f9d"
+  },
+  "median_speedup": 9.9300854500419,
+  "peak_rss_kib": {
+    "A": 9984,
+    "B": 10240
+  },
+  "manual_test_cases_passed": 9,
+  "notes": "Independent cloud CPU retest of archived code. Pretokenization with Unicode regex in Node.js due to missing Python regex; both training variants share identical counts; actual course test cases replicated directly, not pytest output. RSS includes interpreter and cache."
+}

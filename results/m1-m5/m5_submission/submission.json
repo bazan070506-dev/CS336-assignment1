@@ -1,0 +1,27 @@
+{
+  "milestone": 5,
+  "report": "report.md",
+  "curve": "tokens_curve.svg",
+  "comparison": "tokens",
+  "hypothesis": "RoPE位置编码有助于模型学习序列位置关系，移除RoPE可能降低预测性能；调整旋转基数可能影响位置编码效果。",
+  "runs": [
+    {
+      "role": "baseline",
+      "path": "../m5_baseline"
+    },
+    {
+      "role": "candidate",
+      "path": "../m5_no_rope"
+    },
+    {
+      "role": "candidate",
+      "path": "../m5_theta1000"
+    }
+  ],
+  "samples": [
+    "../m5_baseline_sample.json",
+    "../m5_no_rope_sample.json",
+    "../m5_theta1000_sample.json"
+  ],
+  "comparison_explanation": "使用相同训练Token数进行控制变量实验，固定数据集、词表、随机种子、模型参数量、学习率日程和验证设置，仅改变RoPE开关或旋转基数。"
+}

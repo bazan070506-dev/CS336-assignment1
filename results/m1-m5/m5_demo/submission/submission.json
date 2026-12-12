@@ -1,0 +1,22 @@
+{
+  "milestone": 5,
+  "report": "report.md",
+  "curve": "curve.svg",
+  "comparison": "tokens",
+  "hypothesis": "在 demo 数据上关闭 RoPE 是否改变验证 loss；仅用于验证 M5 管线，不作为正式 RoPE 结论。",
+  "runs": [
+    {
+      "role": "baseline",
+      "path": "../baseline_run"
+    },
+    {
+      "role": "candidate",
+      "path": "../candidate_run"
+    }
+  ],
+  "samples": [
+    "../baseline_sample.json",
+    "../candidate_sample.json"
+  ],
+  "comparison_explanation": "两轮使用相同 demo 数据、tokenizer、随机种子、模型规模、训练 token 数 12,800 和验证窗口，仅改变 use_rope。"
+}
